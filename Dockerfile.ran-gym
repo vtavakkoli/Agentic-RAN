@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Standalone isolated research verification image; does not mutate the production image.
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /workspace
 COPY pyproject.toml README.md LICENSE ./
@@ -13,7 +13,7 @@ RUN mkdir -p /workspace/results /workspace/artifacts
 # Source is ONLY the pinned vtavakkoli/ns3-gym repo and official ns-3.49.
 # Legacy wineslab/ns-o-ran and tkn-tub/ns3-gym are not runtime dependencies.
 # Verified independently in https://github.com/vtavakkoli/ns3-gym/actions/runs/45200458924
-FROM python:3.13-bookworm AS modern-ns3
+FROM python:3.15-bookworm AS modern-ns3
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /workspace
 COPY pyproject.toml README.md LICENSE ./
