@@ -6,10 +6,10 @@
 
 - ns-3 Gym **source**: [vtavakkoli/ns3-gym](https://github.com/vtavakkoli/ns3-gym), commit `21e68565a6beaf13589fd19778b5332f4d0b29e0`.
 - ns-3 **upstream**: ns-3.49, Git commit `418210e8914e9f6bcb5cddbcc94a2cecb7853b68`.
-- Python **3.13**, base image `python:3.13-bookworm`, **C++23/CMake**.
+- Python **3.15**, base image `python:3.15-bookworm`, **C++23/CMake**.
 - Protobuf is generated for Python and C++ with `protoc` in the same Docker build.
 - Transport: native ZeroMQ request/response; no runtime dependency on upstream tkn-tub/ns3-gym, wineslab/ns-o-ran or Waf.
-- `Dockerfile.ran-gym` builds the source at *both exact SHAs*, installs the Python package with `python3.13 -m pip` and compiles the ns-3 C++ scenario.
+- `Dockerfile.ran-gym` builds the source at *both exact SHAs*, installs the Python package with `python -m pip` and compiles the ns-3 C++ scenario.
 
 The native target **builds and executes real simulation tests during Docker build**.
 A separate GitHub Actions workflow then runs full episodes again and saves
