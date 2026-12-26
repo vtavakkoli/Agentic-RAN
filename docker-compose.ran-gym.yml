@@ -54,7 +54,7 @@ services:
     command: ["--output", "/workspace/results/ran-gym-final-algorithms", "--seed", "2026", "--ppo-updates", "20", "--episodes-per-update", "8", "--logged-episodes", "72", "--validation-episodes", "12", "--test-seeds", "20", "--steps", "24", "--wsp-rounds", "2", "--critic-iterations", "3"]
 
   # Research-scale independent training seeds and paired scenario tests.
-  # Runs in Python 3.13 CPU PyTorch; strictly TOY Gymnasium, not NR PHY.
+  # Runs in Python 3.15 CPU PyTorch; strictly TOY Gymnasium, not NR PHY.
   ran-gym-campaign:
     <<: *base
     build:
@@ -115,7 +115,7 @@ services:
       args:
         MODERN_NS3_BUILD_JOBS: "${MODERN_NS3_BUILD_JOBS:-4}"
     init: true
-    entrypoint: ["python3.13", "-m", "agentic_ran.research_modern_ns3_container_smoke"]
+    entrypoint: ["python", "-m", "agentic_ran.research_modern_ns3_container_smoke"]
     command: ["--output", "${AGENTIC_RAN_NATIVE_REPORT_PATH:-/workspace/results/modern-ns3/real_closed_loop.json}", "--horizon", "5"]
 
   # External site adapters remain opt-in for a separately validated COMMAG

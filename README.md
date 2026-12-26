@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/vtavakkoli/Agentic-RAN/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vtavakkoli/Agentic-RAN/actions/workflows/ci.yml)
 [![Native ns-3 verification](https://github.com/vtavakkoli/Agentic-RAN/actions/workflows/native-verified-ns3-gym.yml/badge.svg?branch=main)](https://github.com/vtavakkoli/Agentic-RAN/actions/workflows/native-verified-ns3-gym.yml)
-[![Python](https://img.shields.io/badge/Python-3.11%2B%20%7C%203.13%20native-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B%20%7C%203.15%20native-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 [![Research](https://img.shields.io/badge/Status-Research%20Platform-4C6680)](#production-limitations)
 
@@ -56,7 +56,7 @@ An LLM, when enabled for explanation, **does not sit in the actuation control pa
 |---|---|---|
 | **Real public measurements** | Observed network KPIs, source provenance, held-out offline evaluation | Live network actuation or causal production gains |
 | **Action-dependent toy Gymnasium** | Controller decisions affect an explicit simulated state and reward | True 5G NR PHY, PRB scheduling, or E2AP |
-| **Native ns-3.49 / Python 3.13** | Real ns-3 UDP packets, actions, observations, rewards, repeatable episodes, resource cleanup | COMMAG-equivalent PRB/scheduler or handover performance |
+| **Native ns-3.49 / Python 3.15** | Real ns-3 UDP packets, actions, observations, rewards, repeatable episodes, resource cleanup | COMMAG-equivalent PRB/scheduler or handover performance |
 | **External physical RAN control** | Requires separately supplied, validated model/action mapping and operator gates | **Not claimed as completed** by the packaged UDP simulator |
 
 ## Fastest ways to run
@@ -74,7 +74,7 @@ docker compose --progress plain -f docker-compose.ran-gym.yml --profile native b
 docker compose -f docker-compose.ran-gym.yml --profile native run --rm ran-gym-modern-ns3-smoke
 ```
 
-The native run writes `results/modern-ns3/real_closed_loop.json`. It compiles pinned **ns-3.49/C++23**, installs the independently maintained [vtavakkoli/ns3-gym](https://github.com/vtavakkoli/ns3-gym) package under **Python 3.13**, and verifies multiple real UDP episodes. See the [build and test guide](docs/DOCKER_MODERN_NS3_GYM.md).
+The native run writes `results/modern-ns3/real_closed_loop.json`. It compiles pinned **ns-3.49/C++23**, installs the independently maintained [vtavakkoli/ns3-gym](https://github.com/vtavakkoli/ns3-gym) package under **Python 3.15**, and verifies multiple real UDP episodes. See the [build and test guide](docs/DOCKER_MODERN_NS3_GYM.md).
 
 **Experiment boundaries:** These workflows are intentionally independent. Running a successful UDP simulator does not convert a toy or offline scheduler result into a physical NR claim.
 
@@ -447,7 +447,7 @@ The output is `results/ran-gym-final-algorithms/gym_final_summary.json`.
 It includes held-out matched seeds, action-dependent rewards, SLA queue
 proxies and paired statistics. This is an **interventional toy Gymnasium
 evaluation, NOT native 5G-LENA/Colosseum execution**. The separate
-[verified ns-3.49 Python 3.13 Gymnasium integration](docs/DOCKER_MODERN_NS3_GYM.md)
+[verified ns-3.49 Python 3.15 Gymnasium integration](docs/DOCKER_MODERN_NS3_GYM.md)
 runs real two-node UDP packet-control experiments from the pinned
 [vtavakkoli/ns3-gym](https://github.com/vtavakkoli/ns3-gym) repository.
 **UDP packet counts are not COMMAG PRB/scheduler actions**; a separate
